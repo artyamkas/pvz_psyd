@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<h2>Отчёт о работе ПВЗ</h2>
+<form class="card">С <input type="date" name="from" value="{{d1}}"> по <input type="date" name="to" value="{{d2}}"><button>Сформировать</button></form>
+{% set tot = r.occupied_locations + r.free_locations %}{% set pct = (r.occupied_locations*100//tot) if tot else 0 %}
+<div class="card" style="max-width:520px"><b>Загрузка ПВЗ (на текущий момент)</b><div style="font-size:28px">{{pct}}%</div>занято {{r.occupied_locations}} из {{tot}}, свободно {{r.free_locations}}
+<div style="background:#e3e6ea;height:10px;border-radius:5px;margin-top:8px"><div style="background:#2d6cdf;height:10px;border-radius:5px;width:{{pct}}%"></div></div></div>
+<table><tr><td>Поступило заказов</td><td>{{r.received_orders}}</td></tr><tr><td>Выдано</td><td>{{r.issued_orders}}</td></tr><tr><td>Возвращено</td><td>{{r.returned_orders}}</td></tr>
+<tr><td>На хранении сейчас</td><td>{{r.stored_orders}}</td></tr><tr><td>Занято ячеек</td><td>{{r.occupied_locations}}</td></tr><tr><td>Свободно ячеек</td><td>{{r.free_locations}}</td></tr></table>{% endblock %}

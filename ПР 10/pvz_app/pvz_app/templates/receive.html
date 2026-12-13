@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block body %}<h2>Приёмка</h2>
+<form class="card">Номер заказа или товара: <input name="n" value="{{n}}" autofocus placeholder="ORD-2001 или PR-101"><button>Найти</button></form>
+{% if found %}{% set o=found.o %}<div class="card"><b>Заказ {{o.order_number}}</b> · {{o.customer_name}} · {{o.customer_phone or ''}} · статус: {{o.status}}
+{% if found.accepted %}<br>✔ Заказ принят. <a href="/orders/{{o.order_number}}">Открыть карточку (размещение, выдача)</a>{% endif %}
+<table style="margin-top:8px"><tr><th>Товар</th><th>Наименование</th><th>Приёмка</th><th></th></tr>
+{% for p in found.prods %}<tr {% if p.product_number==found.hi %}style="background:#fff7d6"{% endif %}><td>{{p.product_number}}</td><td>{{p.name}}</td><td>{{'принят' if p.accepted else 'ожидается'}}</td>
+<td>{% if not p.accepted %}<form class="i" method="post" action="/receive/product/{{p.product_number}}"><button>Принять товар</button></form>{% endif %}</td></tr>{% endfor %}</table>
+{% if not found.accepted %}
+<form class="i" method="post" action="/receive/order/{{o.order_number}}"><button>Принять заказ целиком</button></form>
+<form class="i" method="post" action="/receive/order/{{o.order_number}}/auto"><button>Принять и разместить автоматически</button></form>
+{% endif %}</div>{% endif %}
+<h3>Ожидают приёмки (из внешней системы)</h3><table><tr><th>Заказ</th><th>Заказчик</th><th>Телефон</th><th>Товаров</th></tr>
+{% for r in pending %}<tr><td><a href="/receive?n={{r.order_number}}">{{r.order_number}}</a></td><td>{{r.customer_name}}</td><td>{{r.customer_phone or ''}}</td><td>{{r.cnt}}</td></tr>{% else %}<tr><td colspan="4">Все заказы приняты</td></tr>{% endfor %}</table>
+<p><a href="/orders/new">Ввести заказ вручную</a> · <a href="/products">добавить товар вручную</a></p>{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}<h2>Сотрудники</h2>
+<form method="post" class="card"><input name="full_name" placeholder="ФИО" size="28"><input name="login" placeholder="Логин"><input name="password" placeholder="Пароль"><select name="role_id">{% for r in roles %}<option value="{{r.role_id}}">{{r.name}}</option>{% endfor %}</select><button>Добавить</button></form>
+<table><tr><th>ФИО</th><th>Логин</th><th>Новый пароль</th><th>Роль</th><th>Активен</th><th></th></tr>
+{% for e in rows %}<tr>
+<td><input form="f{{e.employee_id}}" name="full_name" value="{{e.full_name}}" size="26"></td>
+<td><input form="f{{e.employee_id}}" name="login" value="{{e.login}}" size="12"></td>
+<td><input form="f{{e.employee_id}}" name="password" placeholder="не менять" size="12"></td>
+<td><select form="f{{e.employee_id}}" name="role_id">{% for r in roles %}<option value="{{r.role_id}}" {{'selected' if r.role_id==e.role_id}}>{{r.name}}</option>{% endfor %}</select></td>
+<td><input form="f{{e.employee_id}}" type="checkbox" name="active" {{'checked' if e.is_active}}></td>
+<td><form id="f{{e.employee_id}}" class="i" method="post" action="/employees/{{e.employee_id}}/update"><button>Сохранить</button></form>
+<form class="i" method="post" action="/employees/{{e.employee_id}}/delete" onsubmit="return confirm('Удалить {{e.full_name}}?')"><button class="del">Удалить</button></form></td>
+</tr>{% endfor %}</table>{% endblock %}

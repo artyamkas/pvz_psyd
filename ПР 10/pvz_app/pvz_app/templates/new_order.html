@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<h2>Регистрация заказа</h2><form method="post" class="card">
+<input name="number" placeholder="Номер, напр. ORD-2001"><br><input name="name" placeholder="ФИО заказчика" size="40"><br><input name="phone" placeholder="Телефон"><br>
+<textarea name="products" rows="5" cols="50" placeholder="Товары, по одному в строке: номер; наименование&#10;PR-101; Чайник"></textarea><br><button>Зарегистрировать</button></form>{% endblock %}

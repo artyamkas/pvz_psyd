@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h2>Главная</h2>
+<div class="card" style="max-width:520px"><b>Заказы и товары по статусам</b>
+<table><tr><th>Статус</th><th>Заказов</th><th>Товаров</th></tr>
+{% for s in stats %}<tr><td>{{s.name}}</td><td><a href="/orders?status={{s.name}}">{{s.orders}}</a></td><td><a href="/products?status={{s.name}}">{{s.products}}</a></td></tr>{% endfor %}</table></div>
+<h3>Последние 10 операций</h3>{% set rows=last %}{% include "_t.html" %}{% endblock %}

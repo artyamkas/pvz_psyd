@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h2>Товары</h2>
+<form class="card">Поиск: <input name="q" value="{{q}}" placeholder="номер или наименование"><select name="status"><option value="">все статусы</option>{% for s in statuses %}<option {{'selected' if s.name==st}}>{{s.name}}</option>{% endfor %}</select><button>Найти</button> <a href="/products">сброс</a></form>
+<form method="post" action="/products/add" class="card"><b>Добавить товар в заказ</b><br><input name="order" value="{{order}}" placeholder="Номер заказа"><input name="number" placeholder="Номер товара"><input name="name" placeholder="Наименование"><input name="description" placeholder="Описание"><button>Добавить</button></form>
+<table><tr><th>Номер</th><th>Наименование</th><th>Статус</th><th>Заказ</th><th>Ячейка</th></tr>
+{% for r in rows %}<tr><td>{{r.product_number}}</td><td>{{r.name}}</td><td>{{r.status}}</td><td><a href="/orders/{{r.order_number}}">{{r.order_number}}</a></td><td>{{r.cell or '—'}}</td></tr>{% else %}<tr><td colspan="5">Ничего не найдено</td></tr>{% endfor %}</table>{% endblock %}

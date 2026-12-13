@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h2>{{title}}</h2>
+{% if form=='loc' and session.role=='Администратор' %}<form method="post" class="card"><input name="designation" placeholder="Обозначение (C-01)"><input name="location" placeholder="Расположение" size="30"><button>Добавить ячейку</button></form>{% endif %}
+{% if title=='История операций' %}<form class="card">Заказ: <input name="n" placeholder="ORD-1001"><button>Фильтр</button></form>{% endif %}
+{% include "_t.html" %}{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}<h2>Заказ {{o.order_number}}</h2>
+<div class="card"><b>Статус:</b> {{o.status}} · <b>Ячейка:</b> {{o.cell or '—'}} · <b>Поступил:</b> {{o.received_at.strftime('%d.%m.%Y %H:%M')}}
+{% if o.issued_at %} · <b>Выдан:</b> {{o.issued_at.strftime('%d.%m.%Y %H:%M')}}{% endif %}{% if o.returned_at %} · <b>Возврат:</b> {{o.returned_at.strftime('%d.%m.%Y %H:%M')}}{% endif %}
+<form method="post" action="/orders/{{o.order_number}}/edit">Заказчик: <input name="name" value="{{o.customer_name}}" size="30"> Телефон: <input name="phone" value="{{o.customer_phone or ''}}"><button>Сохранить</button></form></div>
+<div class="card"><b>Действия</b><br>
+<form class="i" method="post" action="/orders/{{o.order_number}}/place"><select name="loc">{% for l in free %}<option value="{{l.storage_location_id}}">{{l.designation}}</option>{% endfor %}</select><button>Разместить в ячейке</button></form>
+<form class="i" method="post" action="/orders/{{o.order_number}}/status"><select name="status"><option>принят на хранение</option><option>готов к выдаче</option></select><button>Сменить статус</button></form>
+<form class="i" method="post" action="/orders/{{o.order_number}}/issue"><button>Выдать</button></form>
+<form class="i" method="post" action="/orders/{{o.order_number}}/return"><button>Оформить возврат</button></form>
+{% if session.role=='Администратор' %}<form class="i" method="post" action="/orders/{{o.order_number}}/delete" onsubmit="return confirm('Удалить заказ {{o.order_number}}?')"><button class="del">Удалить заказ</button></form>{% endif %}</div>
+<h3>Состав</h3><table><tr><th>Номер</th><th>Наименование</th><th>Статус</th><th></th></tr>
+{% for p in products %}<tr><td>{{p.product_number}}</td><td>{{p.name}}</td><td>{{p.status}}</td><td>{% if session.role=='Администратор' %}<form class="i" method="post" action="/products/{{p.product_number}}/delete" onsubmit="return confirm('Удалить товар {{p.product_number}}?')"><button class="del">Удалить</button></form>{% endif %}</td></tr>{% endfor %}</table>
+<p><a href="/products?order={{o.order_number}}">+ Добавить товар в заказ</a></p><h3>История заказа</h3>{% set rows=ops %}{% include "_t.html" %}{% endblock %}

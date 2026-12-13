@@ -1,0 +1,7 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>ПВЗ</title>
+<style>body{font:15px system-ui;margin:0;background:#f4f5f7;color:#222}nav{background:#1f2d3d;padding:10px 20px;display:flex;gap:16px}nav a{color:#fff;text-decoration:none}nav .r{margin-left:auto;color:#aab}main{max-width:1100px;margin:20px auto;padding:0 16px}table{border-collapse:collapse;width:100%;background:#fff}th,td{padding:7px 10px;border-bottom:1px solid #e3e6ea;text-align:left}th{background:#eef0f3}.card{background:#fff;padding:14px;margin-bottom:14px;border-radius:6px}input,select,textarea,button{font:inherit;padding:5px 8px;margin:2px}button{cursor:pointer}.del{color:#b00020}.msg{padding:9px 14px;margin-bottom:10px;border-radius:5px}.ok{background:#dff3e3}.err{background:#fde0e0}form.i{display:inline}</style></head><body>
+{% if session.role %}<nav><a href="/">Главная</a><a href="/receive">Приёмка</a><a href="/orders">Заказы</a><a href="/products">Товары</a><a href="/orders/new">Новый заказ</a><a href="/locations">Ячейки</a><a href="/history">История</a>
+{% if session.role=='Администратор' %}<a href="/employees">Сотрудники</a><a href="/report">Отчёт</a>{% endif %}
+<span class="r">{{ session.name }} ({{ session.role }}) · <a href="/logout">Выйти</a></span></nav>{% endif %}
+<main>{% for c,m in get_flashed_messages(with_categories=true) %}<div class="msg {{c}}">{{m}}</div>{% endfor %}
+{% block body %}{% endblock %}</main></body></html>
