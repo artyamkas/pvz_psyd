@@ -266,6 +266,8 @@ def receive():
 def receive_order(n):
     if accept_order(n):
         flash(f"Заказ {n} принят: все товары поступили", "ok")
+        if maybe_ready(n):
+            flash("Все товары размещены: заказ готов к выдаче", "ok")
     return redirect(url_for("receive", n=n))
 
 
@@ -294,7 +296,32 @@ def receive_auto(n):
         (n, session["login"], "Размещение", "поступил", "принят на хранение",
          f"Автоматическое размещение в ячейке {loc['designation']}")))
     flash(f"Заказ {n} принят и размещён в ячейке {loc['designation']}", "ok")
+    if maybe_ready(n):
+        flash("Все товары размещены: заказ готов к выдаче", "ok")    
     return redirect(url_for("receive", n=n))
+
+
+def maybe_ready(n):
+    """Если включена галочка и заказ размещён целиком, переводит его в «готов к выдаче»."""
+    if not session.get("auto_ready"):
+        return False
+    o = get_order(n)
+    if o["status"] != "принят на хранение" or o["storage_location_id"] is None:
+        return False
+    not_placed = db(("SELECT COUNT(*) AS c FROM product p JOIN product_status s "
+                     "ON s.product_status_id=p.product_status_id "
+                     "WHERE p.order_number=%s AND s.name<>'принят на хранение'", (n,)), fetch=True)[0]["c"]
+    if not_placed:
+        return False
+    db(*step(n, "готов к выдаче", "Подготовка к выдаче"))
+    return True
+
+
+@app.post("/receive/auto-ready")
+@login_required
+def auto_ready_toggle():
+    session["auto_ready"] = "on" in request.form
+    return redirect(request.referrer or url_for("receive"))
 
 
 @app.post("/receive/product/<pn>")
@@ -308,6 +335,8 @@ def receive_product(pn):
     flash(f"Товар {pn} принят", "ok")
     if left == 0 and accept_order(on):
         flash(f"Все товары приняты, заказ {on} принят полностью", "ok")
+        if maybe_ready(on):
+            flash("Все товары размещены: заказ готов к выдаче", "ok")
     return redirect(url_for("receive", n=pn))
 
 

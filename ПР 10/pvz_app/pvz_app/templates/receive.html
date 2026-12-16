@@ -1,5 +1,8 @@
 {% extends "base.html" %}{% block body %}<h2>Приёмка</h2>
 <form class="card">Номер заказа или товара: <input name="n" value="{{n}}" autofocus placeholder="ORD-2001 или PR-101"><button>Найти</button></form>
+<form method="post" action="/receive/auto-ready" class="card">
+<label><input type="checkbox" name="on" {{'checked' if session.auto_ready}} onchange="this.form.submit()">
+Сразу готовить заказ к выдаче, если все его товары размещены</label></form>
 {% if found %}{% set o=found.o %}<div class="card"><b>Заказ {{o.order_number}}</b> · {{o.customer_name}} · {{o.customer_phone or ''}} · статус: {{o.status}}
 {% if found.accepted %}<br>✔ Заказ принят. <a href="/orders/{{o.order_number}}">Открыть карточку (размещение, выдача)</a>{% endif %}
 <table style="margin-top:8px"><tr><th>Товар</th><th>Наименование</th><th>Приёмка</th><th></th></tr>
